@@ -3,21 +3,21 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev:frontend": "npm run dev --workspace=apps/frontend",
-    "dev:backend": "npm run dev --workspace=apps/backend",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "bun --cwd apps/frontend run dev",
+    "dev:backend": "bun --cwd apps/backend run dev",
+    "dev": "concurrently \"bun run dev:backend\" \"bun run dev:frontend\"",
     "check:frontend": "npm run prettier:check --workspace=apps/frontend && npm run lint --workspace=apps/frontend",
     "check:backend": "npm run prettier:check --workspace=apps/backend && npm run lint --workspace=apps/backend",
     "check": "npm run check:frontend && npm run check:backend"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.2.5"
   },
   "workspaces": [
     "apps/frontend",
     "apps/backend"
   ],
   "dependencies": {
-    "ethers": "^6.13.5"
+    "ethers": "^6.18.0"
   }
 }
