@@ -1,31 +1,16 @@
-WorkAura
+# WorkAura
 
-## Project Structure
+![React](https://img.shields.io/badge/React-23446c?style=flat-square) ![Express](https://img.shields.io/badge/Express-08776e?style=flat-square) ![Bun](https://img.shields.io/badge/Bun-75409a?style=flat-square)
 
-- **apps/frontend**: Contains the frontend application.
-- **apps/backend**: Contains the backend application.
+A freelance marketplace with gig listings, user accounts and order management. The API uses MongoDB and Passport.
 
-### Running the Applications
+## Quick start
 
-You can start the development servers for both the frontend and backend concurrently with:
-
-```bash
-npm run dev
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-Alternatively, you can run them separately:
+Install Node.js 22+ and Bun. Before starting, configure `apps/backend/.env` with `DB_CONNECTION_URL`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `CALLBACK_URL`. Keep secrets local.
 
-- **Frontend:**
-  ```bash
-  npm run dev:frontend
-  ```
-- **Backend:**
-  ```bash
-  npm run dev:backend
-  ```
-
-## Scripts
-
-- **dev:frontend**: Starts the frontend development server.
-- **dev:backend**: Starts the backend development server.
-- **dev**: Uses `concurrently` to run both frontend and backend servers at the same time.
+The development client expects `http://localhost:4040/api`. If you change `PORT`, update `VITE_API_URL` as well. Run `bun run check` for formatting and lint checks.
